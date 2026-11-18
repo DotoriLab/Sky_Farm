@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t">
+  <title id="t">오버랜드: 하늘 농장 — 바탕화면 위에 띄워 두는 작은 하늘섬 농장</title>
+  <rect width="1280" height="400" fill="#a9c2de"/>
+  <g font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" fill="#1f1712">
+    <text x="64" y="176" font-size="84" font-weight="700" letter-spacing="-2">오버랜드: 하늘 농장</text>
+    <text x="66" y="240" font-size="32">바탕화면 위에 띄워 두는 작은 하늘섬 농장</text>
+    <text x="66" y="300" font-size="24" fill="#3b3029">섬만 보이는 투명 창 · 섬 바깥 클릭은 뒤 창으로 · Windows 10/11</text>
+  </g>
+  <!-- 페이지의 떠 있는 섬과 같은 모양 -->
+  <g transform="translate(900 60) scale(1.45)">
+    <polygon points="18,98 222,98 200,130 178,146 156,190 134,160 114,206 94,160 66,150 42,128" fill="#6f6a70"/>
+    <path d="M12 82 Q120 116 228 82 L226 100 Q120 132 14 100 Z" fill="#86552f"/>
+    <ellipse cx="120" cy="78" rx="108" ry="32" fill="#7fae4f"/>
+    <rect x="33" y="58" width="6" height="18" fill="#6b4228"/><circle cx="36" cy="54" r="15" fill="#e08a3a"/>
+    <rect x="156" y="44" width="40" height="28" fill="#8b5a35"/><polygon points="150,46 176,24 202,46" fill="#5b3a26"/>
+    <rect x="164" y="52" width="10" height="9" fill="#ffd27a"/><rect x="180" y="54" width="9" height="18" fill="#4a2e1d"/>
+    <g fill="#5e3a22">
+      <rect x="62" y="64" width="24" height="13" rx="3"/><rect x="90" y="64" width="24" height="13" rx="3"/><rect x="118" y="64" width="24" height="13" rx="3"/>
+      <rect x="66" y="84" width="24" height="13" rx="3"/><rect x="94" y="84" width="24" height="13" rx="3"/><rect x="122" y="84" width="24" height="13" rx="3"/>
+    </g>
+    <g fill="#e2b546"><rect x="66" y="56" width="3" height="14"/><rect x="72.5" y="54" width="3" height="16"/><rect x="79" y="56" width="3" height="14"/></g>
+    <g fill="#4f8f2f"><polygon points="98,64 102,55 106,64"/><polygon points="126,60 128,54 130,60"/></g>
+    <polygon points="97,65 107,65 102,74" fill="#ec7a24"/>
+    <circle cx="130" cy="66" r="7" fill="#e88a2a"/>
+    <g fill="#4f8f2f"><ellipse cx="75" cy="87" rx="3" ry="2"/><ellipse cx="81" cy="87" rx="3" ry="2"/></g>
+  </g>
+</svg>

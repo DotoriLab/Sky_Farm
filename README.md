@@ -1,5 +1,17 @@
 # 오버랜드: 하늘 농장
 
+![오버랜드: 하늘 농장 — 바탕화면 위에 띄워 두는 작은 하늘섬 농장](docs/banner.svg)
+
+**작업하는 동안 바탕화면 한쪽에 하늘섬을 띄워 두고, 밭과 동물을 돌봐요.**
+
+[⬇ 다운로드 (v1.2.0)](https://github.com/Dawnilove/Sky_Farm/releases/latest) · [🌐 소개 사이트](https://dawnilove.github.io/Sky_Farm/)
+
+1. [Releases](https://github.com/Dawnilove/Sky_Farm/releases/latest)에서 `Overland-1.2.0-windows-x64.zip`을 받아요.
+2. 압축을 풀어요.
+3. `Overland.exe`를 실행해요. 밭을 누르면 작물이 자라요.
+
+---
+
 **Overland: Sky Farm** — 바탕화면 위에 떠 있는 작은 하늘섬 농장
 
 ![오버랜드 대표 화면](images/hero.png)
