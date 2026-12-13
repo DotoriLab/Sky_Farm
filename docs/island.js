@@ -1,134 +1,72 @@
-// 떠 있는 하늘섬: 밭 키우기, 끌어 옮기기, 숨기기
-(function () {
+(() => {
   'use strict';
 
-  var SVG_NS = 'http://www.w3.org/2000/svg';
-  var CROPS = ['밀', '당근', '호박'];
-  var STAGE_NAMES = ['빈 밭', '새싹', '자라는 중', '다 자람'];
-  var RIPE = 3;
-  var PLOTS = [
-    [62, 64], [90, 64], [118, 64],
-    [66, 84], [94, 84], [122, 84]
-  ];
+  const sky = document.querySelector('.sky');
+  const choices = document.getElementById('scene-switch');
+  if (sky && choices) {
+    const picture = sky.querySelector('picture');
+    const landscape = picture.querySelector('img');
+    const source = picture.querySelector('source');
+    const night = window.matchMedia(source.media);
 
-  var island = document.getElementById('island');
-  var plotLayer = document.getElementById('plots');
-  var countText = island.querySelector('.count');
-  var status = document.getElementById('island-status');
-  var harvested = 0;
-
-  // 작물 그림: 단계와 종류에 따라 SVG 조각을 돌려준다 (그리기만 한다)
-  function cropShapes(kind, stage) {
-    if (stage === 0) return '';
-    if (stage === 1) return '<ellipse class="sprout" cx="9" cy="3" rx="3" ry="2"/><ellipse class="sprout" cx="15" cy="3" rx="3" ry="2"/>';
-    if (stage === 2) return '<polygon class="sprout" points="5,6 8,-4 11,6"/><polygon class="sprout" points="11,6 14,-6 17,6"/><polygon class="sprout" points="17,6 20,-3 23,6"/>';
-    if (kind === '밀') return '<rect class="wheat" x="4" y="-8" width="3" height="14"/><rect class="wheat" x="10.5" y="-10" width="3" height="16"/><rect class="wheat" x="17" y="-8" width="3" height="14"/>';
-    if (kind === '당근') return '<polygon class="sprout" points="8,0 12,-9 16,0"/><polygon class="carrot" points="7,1 17,1 12,10"/>';
-    return '<polygon class="sprout" points="11,-4 13,-10 15,-4"/><circle class="pumpkin" cx="12" cy="2" r="7"/>';
-  }
-
-  function label(plot) {
-    return '밭 ' + plot.index + ': ' + plot.kind + ', ' + STAGE_NAMES[plot.stage];
-  }
-
-  function render(plot) {
-    plot.crop.innerHTML = cropShapes(plot.kind, plot.stage);
-    plot.group.setAttribute('aria-label', label(plot));
-  }
-
-  function grow(plot) {
-    if (plot.stage === RIPE) {
-      plot.stage = 0;
-      harvested += 1;
-      countText.textContent = '수확 ' + harvested;
-      status.textContent = plot.kind + '을(를) 거뒀어요. 수확 ' + harvested;
-    } else {
-      plot.stage += 1;
-      status.textContent = label(plot);
+    function showScene(dark) {
+      const time = dark ? 'night' : 'day';
+      sky.dataset.sky = time;
+      source.media = dark ? 'all' : 'not all';
+      landscape.alt = dark
+        ? '모닥불 옆에 농부가 앉아 있고 별자리 고래가 밤하늘을 헤엄쳐요.'
+        : '통나무집과 연못이 있는 농장에서 과수원과 등대 섬으로 다리가 이어져요.';
+      for (const button of choices.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.time === time));
+      }
     }
-    render(plot);
-    // 방문자가 누른 밭만 짧게 튄다
-    plot.crop.classList.remove('pop');
-    void plot.crop.getBBox();
-    plot.crop.classList.add('pop');
-  }
 
-  PLOTS.forEach(function (pos, i) {
-    var group = document.createElementNS(SVG_NS, 'g');
-    group.setAttribute('class', 'plot');
-    group.setAttribute('transform', 'translate(' + pos[0] + ' ' + pos[1] + ')');
-    group.setAttribute('tabindex', '0');
-    group.setAttribute('role', 'button');
-    var soil = document.createElementNS(SVG_NS, 'rect');
-    soil.setAttribute('class', 'soil');
-    soil.setAttribute('width', '24');
-    soil.setAttribute('height', '13');
-    soil.setAttribute('rx', '3');
-    var crop = document.createElementNS(SVG_NS, 'g');
-    crop.setAttribute('class', 'crop');
-    group.appendChild(soil);
-    group.appendChild(crop);
-    plotLayer.appendChild(group);
-
-    var plot = { index: i + 1, kind: CROPS[i % CROPS.length], stage: i % 3 === 0 ? 1 : 0, group: group, crop: crop };
-    render(plot);
-    group.addEventListener('click', function () { grow(plot); });
-    group.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); grow(plot); }
-    });
-  });
-
-  // 끌어 옮기기: 실제 앱의 점무늬 손잡이(⠿)와 같다
-  var handle = island.querySelector('.handle');
-  var start = null;
-
-  function place(left, top) {
-    var maxLeft = window.innerWidth - island.offsetWidth;
-    var maxTop = window.innerHeight - island.offsetHeight;
-    island.style.left = Math.max(0, Math.min(left, maxLeft)) + 'px';
-    island.style.top = Math.max(0, Math.min(top, maxTop)) + 'px';
-    island.style.right = 'auto';
-    island.style.bottom = 'auto';
-  }
-
-  handle.addEventListener('pointerdown', function (e) {
-    e.preventDefault();
-    var box = island.getBoundingClientRect();
-    start = { x: e.clientX - box.left, y: e.clientY - box.top };
-    handle.setPointerCapture(e.pointerId);
-    island.classList.add('dragging');
-  });
-  handle.addEventListener('pointermove', function (e) {
-    if (start) place(e.clientX - start.x, e.clientY - start.y);
-  });
-  function stopDrag() { start = null; island.classList.remove('dragging'); }
-  handle.addEventListener('pointerup', stopDrag);
-  handle.addEventListener('pointercancel', stopDrag);
-
-  var STEP = 24;
-  var MOVES = { ArrowLeft: [-STEP, 0], ArrowRight: [STEP, 0], ArrowUp: [0, -STEP], ArrowDown: [0, STEP] };
-  handle.addEventListener('keydown', function (e) {
-    var move = MOVES[e.key];
-    if (!move) return;
-    e.preventDefault();
-    var box = island.getBoundingClientRect();
-    place(box.left + move[0], box.top + move[1]);
-  });
-
-  // 창 크기가 바뀌면 옮겨 둔 섬을 화면 안으로 되돌린다
-  window.addEventListener('resize', function () {
-    if (island.style.left) {
-      var box = island.getBoundingClientRect();
-      place(box.left, box.top);
+    for (const button of choices.children) {
+      button.addEventListener('click', () => showScene(button.dataset.time === 'night'));
     }
-  });
+    night.addEventListener('change', event => showScene(event.matches));
+    showScene(night.matches);
+    choices.hidden = false;
+  }
 
-  // 숨기기: 실제 앱의 트레이 아이콘 왼쪽 클릭과 같다
-  var toggle = document.getElementById('island-toggle');
-  toggle.addEventListener('click', function () {
-    var hide = !island.hidden;
-    island.hidden = hide;
-    toggle.setAttribute('aria-pressed', String(hide));
-    toggle.textContent = hide ? '섬 보이기' : '섬 숨기기';
-  });
+  const tabs = document.getElementById('showcase-tabs');
+  const img = document.getElementById('showcase-img');
+  const cap = document.getElementById('showcase-cap');
+  if (tabs && img && cap) {
+    const shots = [
+      {
+        src: 'images/residents.png',
+        alt: '농부와 정원사 로봇, 부엉이와 동물들',
+        cap: '농부, 정원사 로봇, 부엉이와 동물들이 섬에서 함께 지내요.'
+      },
+      {
+        src: 'images/hero.png',
+        alt: '낮 시간대의 하늘 농장과 다리로 이어진 확장 섬',
+        cap: '통나무집과 밭, 연못이 있는 낮의 하늘섬이에요.'
+      },
+      {
+        src: 'images/night.png',
+        alt: '밤 시간대 모닥불 옆에 앉은 농부와 밤하늘',
+        cap: '저녁이 되면 모닥불이 켜지고 밤하늘에 별자리 고래가 지나가요.'
+      },
+      {
+        src: 'images/ui_shop.png',
+        alt: '하늘 농장 상점과 섬 꾸미기 화면',
+        cap: '양털과 우유, 수확물로 상점에서 장식과 씨앗을 골라요.'
+      }
+    ];
+    for (const btn of tabs.querySelectorAll('[data-shot]')) {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.shot);
+        const item = shots[idx];
+        if (!item) return;
+        img.src = item.src;
+        img.alt = item.alt;
+        cap.textContent = item.cap;
+        for (const other of tabs.querySelectorAll('[data-shot]')) {
+          other.setAttribute('aria-selected', String(other === btn));
+        }
+      });
+    }
+  }
 })();

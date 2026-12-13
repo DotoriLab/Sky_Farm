@@ -1,183 +1,206 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오버랜드: 하늘 농장</title>
-<meta name="description" content="바탕화면 위에 작은 하늘섬을 띄워 두고 밭과 동물을 돌보는 Windows 데스크톱 게임.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dawnilove.github.io/Sky_Farm/">
-<meta property="og:title" content="오버랜드: 하늘 농장">
-<meta property="og:description" content="바탕화면 위에 작은 하늘섬을 띄워 두고 밭과 동물을 돌보는 Windows 데스크톱 게임.">
-<meta property="og:image" content="https://dawnilove.github.io/Sky_Farm/images/hero.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3554'/%3E%3Cpolygon points='5,17 27,17 21,26 16,23 11,26' fill='%239b846d'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='4.5' fill='%237cc257'/%3E%3Ccircle cx='11' cy='11' r='3.5' fill='%2356a139'/%3E%3C/svg%3E">
-<meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오버랜드: 하늘 농장 · DotoriLab</title>
+  <meta name="description" content="Windows 바탕화면에 작은 하늘섬을 띄워 보세요. 밭을 가꾸고 동물을 돌보는 오버랜드: 하늘 농장의 게임 화면, 다운로드, 공식 DLC와 플러그인 키트를 소개해요.">
+  <link rel="canonical" href="https://dotorilab.github.io/Sky_Farm/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dotorilab.github.io/Sky_Farm/">
+  <meta property="og:title" content="오버랜드: 하늘 농장 · DotoriLab">
+  <meta property="og:description" content="바탕화면 한쪽에 섬을 띄우고, 일하는 틈틈이 밭과 동물을 돌봐요.">
+  <meta property="og:image" content="https://dotorilab.github.io/Sky_Farm/images/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3554'/%3E%3Cpolygon points='5,17 27,17 21,26 16,23 11,26' fill='%239b846d'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='4.5' fill='%237cc257'/%3E%3Ccircle cx='11' cy='11' r='3.5' fill='%2356a139'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Jua&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="island.js" defer></script>
 </head>
-<body>
-
-<header class="bar">
-  <a class="wordmark" href="#top">오버랜드</a>
-  <nav aria-label="페이지 안내">
-    <a href="#window">투명 창</a>
-    <a href="#features">기능</a>
-    <a href="#start">시작하기</a>
-    <a href="#tour">둘러보기</a>
-    <a href="#faq">질문</a>
-  </nav>
-  <button class="toggle" type="button" id="island-toggle" aria-pressed="false" aria-controls="island">섬 숨기기</button>
-</header>
-
-<main id="top">
-
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-text">
-    <h1 id="hero-title">바탕화면 위에 뜬 하늘섬</h1>
-    <p class="lead">오버랜드: 하늘 농장은 작업하는 동안 화면 한쪽에 띄워 두는 Windows 농장 게임이에요.</p>
-    <p class="try">이 페이지 위에도 섬이 떠 있어요. 섬의 밭을 누르면 작물이 자라요. 섬 바깥을 누르면 뒤에 있는 글과 링크가 그대로 눌려요.</p>
-    <div class="actions">
-      <a class="btn" href="https://github.com/Dawnilove/Sky_Farm/releases/latest">Windows용 받기 · v1.2.0</a>
-      <a class="link" href="https://github.com/Dawnilove/Sky_Farm#readme">README 읽기</a>
-    </div>
-  </div>
-  <picture class="hero-pic island-mask">
-    <source srcset="images/night.png" media="(prefers-color-scheme: dark)">
-    <img src="images/hero.png" width="1200" height="674" alt="큰 하늘섬 위에 통나무집, 밭, 연못, 동물이 있고 양옆에 과수원 섬과 등대 섬이 떠 있는 게임 화면">
-  </picture>
-</section>
-
-<section class="window field-white" id="window" aria-labelledby="window-title">
-  <div class="plate island-mask">
-    <img id="plate-img" src="images/night.png" width="1200" height="674" alt="불빛이 켜진 밤의 하늘섬" loading="lazy">
-  </div>
-  <div class="plate-text">
-    <div class="tabs" role="group" aria-label="섬의 모습">
-      <button type="button" aria-pressed="false" data-img="images/hero.png" data-alt="낮의 하늘섬" data-text="한낮의 섬이에요. 농부가 밭과 연못, 동물을 둘러봐요. 위쪽 시계에 계절·시각·날씨가 늘 보여요.">낮</button>
-      <button type="button" aria-pressed="true" data-img="images/night.png" data-alt="불빛이 켜진 밤의 하늘섬" data-text="밤이 되면 동물이 잠들고 불빛이 켜져요. 영혼 사슴이 거닐고, Lv.42부터 별자리 고래가 섬 위를 헤엄쳐요.">밤</button>
-      <button type="button" aria-pressed="false" data-img="images/themes.png" data-alt="확장 섬 테마 6종" data-text="Lv.25에 왼쪽 섬, Lv.50에 오른쪽 섬이 열려요. 과수원, 수정 동굴, 온천, 등대, 버섯 숲, 목장 중에서 골라요.">확장 섬</button>
-    </div>
-    <div>
-      <h2 id="window-title">섬만 보이는 투명한 창</h2>
-      <p>창은 투명해서 섬만 보여요. 섬 바깥을 누르면 뒤의 창이 그대로 눌려요.</p>
-      <p id="plate-desc" class="tab-desc" aria-live="polite">밤이 되면 동물이 잠들고 불빛이 켜져요. 영혼 사슴이 거닐고, Lv.42부터 별자리 고래가 섬 위를 헤엄쳐요.</p>
-    </div>
-    <div class="cells">
-      <a class="cell cell-ink" href="https://github.com/Dawnilove/Sky_Farm/releases/latest">받기</a>
-      <a class="cell cell-tone" href="#start">설치 방법</a>
-    </div>
-  </div>
-</section>
-
-<section class="features" id="features" aria-labelledby="features-title">
-  <h2 id="features-title">섬에서 하는 일</h2>
-  <p class="statement">밀·당근·호박을 심고 <span class="slot"><img src="images/hero.png" alt="" width="1200" height="674" loading="lazy"></span> 거둬요. 양과 소를 <span class="slot"><img src="images/residents.png" alt="" width="1200" height="674" loading="lazy"></span> 쓰다듬고 먹이를 줘요. 상점에서 <span class="slot"><img src="images/ui_shop.png" alt="" width="1200" height="674" loading="lazy"></span> 장식을 사서 섬을 꾸며요. 게임을 꺼 둔 동안에도 작물은 자라요.</p>
-  <dl class="feature-list">
-    <div><dt>섬 레벨 1~50</dt><dd>레벨이 오를 때마다 새 기능이 하나씩 열려요.</dd></div>
-    <div><dt>낮과 밤·계절·날씨</dt><dd>PC 시각이나 게임 시간을 따라요. 실제 날씨와 연동할 수도 있어요.</dd></div>
-    <div><dt>집중 타이머</dt><dd>위쪽 시계를 누르면 시작해요. 집중하는 동안 작물이 1.5배 빨리 자라요.</dd></div>
-    <div><dt>자리 비움 감지</dt><dd>컴퓨터를 한동안 안 쓰면 동물이 낮잠을 자고, 돌아오면 반겨 줘요.</dd></div>
-    <div><dt>창 모드</dt><dd>일반, 항상 위, 바탕화면 고정. 섬 크기는 50~180%예요.</dd></div>
-    <div><dt>미니 섬</dt><dd>다른 창에 섬이 절반 넘게 가려지면 오른쪽 아래에 작은 섬이 떠요.</dd></div>
-    <div><dt>방해하지 않기</dt><dd>게임이나 영상이 전체 화면이면 섬이 잠시 숨어요.</dd></div>
-    <div><dt>사진</dt><dd>섬을 투명 배경 PNG로 저장해요. P 키를 눌러요.</dd></div>
-    <div><dt>편지와 부탁</dt><dd>우체통에 편지가 와요. 농부의 부탁을 들어주면 보상을 받아요.</dd></div>
-    <div><dt>자동 저장·업데이트</dt><dd>30초마다 저장하고 하루 1번 백업해요. 새 버전은 설정에서 바로 받아요.</dd></div>
-  </dl>
-</section>
-
-<section class="start field-grass" id="start" aria-labelledby="start-title">
-  <div class="start-head">
-    <h2 id="start-title">세 단계면 섬이 떠요</h2>
-    <p>설치는 필요 없어요. Windows 10/11 64비트와 DirectX 12를 지원하는 그래픽카드가 필요해요.</p>
-  </div>
-  <ol class="steps">
-    <li><strong>받기</strong><span><a href="https://github.com/Dawnilove/Sky_Farm/releases/latest">Releases</a>에서 <code>Overland-1.2.0-windows-x64.zip</code>을 받아요.</span></li>
-    <li><strong>풀기</strong><span>압축을 풀어요. <code>data_DeskTopFarm_windows_x86_64</code> 폴더는 <code>Overland.exe</code> 옆에 같이 둬요.</span></li>
-    <li><strong>실행</strong><span><code>Overland.exe</code>를 실행해요. SmartScreen 경고가 뜨면 추가 정보 → 실행을 눌러요.</span></li>
-  </ol>
-</section>
-
-<section class="tour" id="tour" aria-labelledby="tour-title">
-  <h2 id="tour-title">섬 둘러보기</h2>
-  <ul class="wall">
-    <li class="pic"><img src="images/residents.png" alt="농부, 정원사 로봇, 동물들" width="1200" height="674" loading="lazy"><span>섬의 주민들</span></li>
-    <li class="word w-a"><b>Lv.50</b><span>레벨마다 새 기능</span></li>
-    <li class="pic"><img src="images/playpack.png" alt="연못 낚시와 동물 옮기기를 하는 놀이팩 화면" width="1200" height="674" loading="lazy"><span>놀이팩 DLC</span></li>
-    <li class="word w-b"><b>4</b><span>공식 DLC</span></li>
-    <li class="pic"><img src="images/cozy_ranch.png" alt="둥지에서 알이 부화하는 포근 목장 화면" width="1200" height="674" loading="lazy"><span>포근 목장 DLC</span></li>
-    <li class="word w-c"><b>30종</b><span>알에서 키우는 동물</span></li>
-    <li class="pic"><img src="images/cozy_species.png" alt="포근 목장 동물 30종 도감" width="1200" height="674" loading="lazy"><span>포근 목장 도감</span></li>
-    <li class="word w-a"><b>6</b><span>확장 섬 테마</span></li>
-    <li class="pic"><img src="images/ui_shop.png" alt="동물과 장식을 파는 상점 창" width="1200" height="674" loading="lazy"><span>상점</span></li>
-    <li class="word w-b"><b>30초</b><span>자동 저장 주기</span></li>
-    <li class="pic"><img src="images/plugin_kit.png" alt="플러그인을 만드는 오버랜드 플러그인 킷 화면" width="1200" height="674" loading="lazy"><span>플러그인 킷</span></li>
-    <li class="word w-c"><b>39</b><span>태엽 공방마을 동물</span></li>
-  </ul>
-  <p class="dlc">공식 DLC는 놀이팩, 포근 목장, 소꿉친구의 방문, 태엽 공방마을이에요. <code>.dlc</code> 파일을 설정 → 확장 → 확장 폴더 열기에 넣고 다시 불러오면 돼요.</p>
-</section>
-
-<section class="faq field-white" id="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">자주 묻는 질문</h2>
-  <div class="cards">
-    <details name="faq" open><summary><span class="tab">경고</span>SmartScreen 경고가 떠요</summary><p>코드 서명이 없는 개인 제작 앱이라서 떠요. 추가 정보 → 실행을 누르면 돼요.</p></details>
-    <details name="faq"><summary><span class="tab">업데이트</span>새 버전은 어떻게 받아요?</summary><p>1.2.0부터 자동이에요. 알림이 뜨면 설정 → 정보 → 받기 → 다시 시작해서 설치를 눌러요. 1.1.x 이하는 1.2.0을 한 번만 직접 받아요. 진행 상황은 그대로 이어져요.</p></details>
-    <details name="faq"><summary><span class="tab">DLC</span>DLC와 플러그인은 어떻게 넣어요?</summary><p>설정 → 확장 → 확장 폴더 열기를 눌러요. <code>.dlc</code>나 플러그인 <code>.zip</code>을 넣고 다시 불러오기를 눌러요. 확장마다 켬과 끔을 바꿀 수 있어요.</p></details>
-    <details name="faq"><summary><span class="tab">저장</span>진행 상황은 어디에 있어요?</summary><p><code>%APPDATA%\Overland\save.dat</code>에 30초마다 저장해요. 하루 1번 백업도 만들어요. 설정 → 정보에서 백업으로 되돌릴 수 있어요.</p></details>
-    <details name="faq"><summary><span class="tab">지우기</span>게임을 어떻게 지워요?</summary><p>Windows 시작 시 자동 실행을 먼저 꺼요. 게임을 끄고 <code>Overland</code> 폴더를 지워요. 진행 상황까지 지우려면 <code>%APPDATA%\Overland</code>도 지워요.</p></details>
-    <details name="faq"><summary><span class="tab">개인정보</span>어떤 정보를 보내요?</summary><p>날씨 연동을 켜면 도시 이름으로 open-meteo에서 날씨만 받아요. 자동 업데이트는 GitHub 릴리스 정보만 읽어요. 진행 상황과 설정은 어디에도 보내지 않아요.</p></details>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <p class="mark" aria-hidden="true">오버랜드</p>
-  <div class="foot-links">
-    <ul>
-      <li><a href="https://github.com/Dawnilove/Sky_Farm/releases/latest">Releases</a></li>
-      <li><a href="https://github.com/Dawnilove/Sky_Farm">GitHub 저장소</a></li>
-      <li><a href="https://github.com/Dawnilove/Sky_Farm#readme">README</a></li>
-      <li><a href="https://github.com/Dawnilove/Sky_Farm/blob/main/LICENSE">라이선스</a></li>
-    </ul>
-    <p>Godot 4.7로 만들었어요. 동물 모델 일부: Quaternius · Farm Animal Pack (CC0 1.0). 그 밖의 모델·소리·코드는 직접 만들었어요.</p>
-    <p>All rights reserved. 내려받아 개인적으로 즐기는 것은 자유예요.</p>
-  </div>
-</footer>
-
-<!-- 페이지 위에 떠 있는 섬: 섬 모양만 클릭을 받고, 나머지 영역은 뒤의 글로 클릭이 지나간다 -->
-<div class="island" id="island">
-  <svg viewBox="0 0 240 214" role="group" aria-label="떠 있는 하늘섬. 밭을 누르면 작물이 자라요">
-    <g class="solid">
-      <rect class="handle" x="10" y="4" width="34" height="18" rx="9" tabindex="0" role="button" aria-label="섬 옮기기 (끌거나 화살표 키)"/>
-      <g class="handle-dots" aria-hidden="true"><circle cx="21" cy="10" r="1.6"/><circle cx="27" cy="10" r="1.6"/><circle cx="33" cy="10" r="1.6"/><circle cx="21" cy="16" r="1.6"/><circle cx="27" cy="16" r="1.6"/><circle cx="33" cy="16" r="1.6"/></g>
-      <text class="count" x="230" y="18" text-anchor="end" aria-hidden="true">체험 · 수확 0</text>
-      <polygon class="rock" points="18,98 222,98 200,130 178,146 156,190 134,160 114,206 94,160 66,150 42,128"/>
-      <path class="dirt" d="M12 82 Q120 116 228 82 L226 100 Q120 132 14 100 Z"/>
-      <ellipse class="grass" cx="120" cy="78" rx="108" ry="32"/>
-      <g class="tree"><rect x="33" y="58" width="6" height="18" class="trunk"/><circle cx="36" cy="54" r="15" class="leaf"/></g>
-      <g class="house"><rect x="156" y="44" width="40" height="28" class="wall"/><polygon points="150,46 176,24 202,46" class="roof"/><rect x="164" y="52" width="10" height="9" class="glow"/><rect x="180" y="54" width="9" height="18" class="door"/></g>
-      <g id="plots"></g>
+<body id="top">
+<a class="skip" href="#features">주요 기능으로 건너뛰기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="acorn" viewBox="0 0 36 36">
+    <g transform="rotate(26 18 18)" stroke="#422e23" stroke-width="2" stroke-linejoin="round">
+      <path d="M18 10Q17 5 21 2" fill="none" stroke-linecap="round"/>
+      <path d="M7 15Q6 29 18 33Q30 29 29 15" fill="#f7bc6d"/>
+      <path d="M5 17Q4 8 18 8T31 17Z" fill="#995333"/>
+      <path d="M11 21L12 24" stroke="#fff0cb" stroke-linecap="round"/>
     </g>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 180 52">
+    <path d="M0 42L16 30L42 29L59 9L92 2L118 13L128 25L150 26L180 42L131 49L40 51Z" fill="currentColor"/>
+    <path d="M0 42L54 39L75 22L107 35L128 25L150 26L180 42L131 49L40 51Z" fill="#6383a9" opacity=".16"/>
+  </symbol>
+</svg>
+<div class="sky">
+  <header class="wrap bar">
+    <a class="brand" href="https://github.com/DotoriLab"><svg aria-hidden="true"><use href="#acorn"/></svg>DotoriLab</a>
+    <a class="title" href="#top">오버랜드: 하늘 농장</a>
+    <a class="version" href="https://github.com/DotoriLab/Sky_Farm/releases/tag/v1.2.0">v1.2.0</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#features">주요 기능</a>
+      <a href="#start">설치 방법</a>
+      <a href="#tour">확장 도감</a>
+      <a href="#faq">질문</a>
+      <a href="https://github.com/DotoriLab/Sky_Farm">GitHub ↗</a>
+    </nav>
+  </header>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <h1 id="hero-title">바탕화면 위의<br>작은 하늘섬</h1>
+      <p>일하는 틈틈이 밀을 거두고 양을 쓰다듬어요.<br>섬 바깥을 누르면 뒤에 있는 창을 그대로 쓸 수 있어요.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/DotoriLab/Sky_Farm/releases/download/v1.2.0/Overland-1.2.0-windows-x64.zip">
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>Windows용 받기
+        </a>
+        <a class="line-link" href="#start">실행 방법</a>
+      </div>
+      <small>Windows 10/11 64비트 · ZIP 66.9 MB</small>
+    </div>
+    <figure class="scene">
+      <div class="view">
+        <svg class="cloud high" aria-hidden="true"><use href="#cloud"/></svg>
+        <svg class="cloud low" aria-hidden="true"><use href="#cloud"/></svg>
+        <picture class="island-mask">
+          <source media="(prefers-color-scheme: dark)" srcset="images/night.png">
+          <img src="images/hero.png" width="1200" height="674" fetchpriority="high" alt="통나무집과 연못이 있는 농장에서 양옆 하늘섬으로 다리가 이어져요.">
+        </picture>
+      </div>
+      <figcaption hidden id="scene-switch" role="group" aria-label="게임 풍경 선택">
+        <button type="button" data-time="day" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>낮</button>
+        <button type="button" data-time="night" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z"/></svg>밤</button>
+      </figcaption>
+    </figure>
+  </section>
+  <svg class="horizon" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
+    <path opacity=".45" d="M0 10Q65 0 108 28Q159 14 214 39Q400 64 682 52Q971 62 1228 32Q1300 9 1344 23Q1398 0 1440 4V66H0Z"/>
+    <path d="M0 28Q39 16 85 37Q143 25 194 47Q258 36 338 55Q666 67 1070 54Q1160 32 1215 45Q1269 21 1319 36Q1380 7 1440 24V66H0Z"/>
   </svg>
-  <p class="sr-only" id="island-status" aria-live="polite"></p>
 </div>
 
-<script src="island.js"></script>
-<script>
-  // 탭: 방문자가 고른 섬의 모습을 보여 준다
-  document.querySelectorAll('.tabs button').forEach(function (tab, _, all) {
-    tab.addEventListener('click', function () {
-      all.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
-      var img = document.getElementById('plate-img');
-      img.src = tab.dataset.img;
-      img.alt = tab.dataset.alt;
-      document.getElementById('plate-desc').textContent = tab.dataset.text;
-    });
-  });
-</script>
+<main>
+  <section class="wrap block" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">섬에서 보내는 하루</h2>
+    <div class="pair">
+      <dl class="notes">
+        <div>
+          <dt><span class="portrait farmer"></span>농부와 함께 밭을 돌봐요</dt>
+          <dd>아침에 집을 나선 농부는 밭과 연못을 둘러봐요. 머리 위에 느낌표가 뜨면 부탁을 들어 보세요. 저녁에는 모닥불 옆에서 쉬어요.</dd>
+        </div>
+        <div>
+          <dt><span class="portrait sheep"></span>동물에게 이름을 지어 줘요</dt>
+          <dd>양과 소에게 먹이를 주고 쓰다듬으면 친해져요. 양털과 우유를 모으고 <a href="images/ui_shop.png">상점</a>에서 섬을 꾸밀 장식도 골라 보세요.</dd>
+        </div>
+        <div>
+          <dt><span class="portrait robot"></span>집중할 때도 밭은 자라요</dt>
+          <dd>시계를 눌러 집중 타이머를 켜면 작물이 1.5배 빨리 자라요. 10레벨부터 정원사 로봇이 물을 줘요. 게임을 꺼 둔 동안에도 작물은 자라요.</dd>
+        </div>
+      </dl>
+      <div class="practice" id="window">
+        <div class="showcase" id="showcase">
+          <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="실제 게임 화면 보기">
+            <button type="button" role="tab" aria-selected="true" data-shot="0">주민들</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="1">낮의 섬</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="2">밤의 모닥불</button>
+            <button type="button" role="tab" aria-selected="false" data-shot="3">상점·꾸미기</button>
+          </div>
+          <figure class="showcase-frame" style="margin:0;">
+            <img id="showcase-img" src="images/residents.png" alt="농부와 정원사 로봇, 부엉이와 동물들" style="display:block;width:100%;height:auto;border-radius:10px;">
+            <figcaption id="showcase-cap" style="margin-top:10px;font-size:0.9rem;color:var(--muted);">농부, 정원사 로봇, 부엉이와 동물들이 섬에서 함께 지내요.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>작업 중에는 섬을 어디에 두나요?</summary>
+      <p>손잡이를 끌어 옮기고 크기를 50~180%로 조절해요. 일반 창, 항상 위, 바탕화면 고정 중 하나를 골라요. 다른 창이 섬의 절반 넘게 가리면 오른쪽 아래에 작은 섬이 떠요. 방해하지 않기를 켜면 전체 화면에서 섬이 숨어요.</p>
+    </details>
+    <details>
+      <summary>다리 건너에는 어떤 섬이 있나요?</summary>
+      <p>25레벨에 왼쪽 섬, 50레벨에 오른쪽 섬이 열려요. 과수원, 수정 동굴, 온천, 등대, 버섯 숲, 목장 중 하나씩 골라요. 같은 테마는 한 번만 쓸 수 있어요.</p>
+      <img src="images/themes.png" width="1030" height="668" loading="lazy" alt="확장 섬 여섯 곳의 모습과 테마별 효과">
+    </details>
+  </section>
+
+  <section class="meadow" id="start" aria-labelledby="start-title">
+    <div class="wrap block pair">
+      <div>
+        <h2 id="start-title">내 화면에 섬 띄우기</h2>
+        <p>Windows 10/11 64비트와 DirectX 12를 지원하는 그래픽카드가 필요해요.</p>
+        <a class="button" href="https://github.com/DotoriLab/Sky_Farm/releases/tag/v1.2.0">게임 v1.2.0 배포 페이지 ↗</a>
+      </div>
+      <ol>
+        <li><strong>게임 ZIP을 받아요.</strong> <code>Overland-1.2.0-windows-x64.zip</code>만 받으면 돼요. <code>.sig</code>는 자동 업데이트용이에요.</li>
+        <li><strong>압축을 풀어요.</strong> <code>data_DeskTopFarm_windows_x86_64</code> 폴더는 실행 파일 옆에 그대로 둬요.</li>
+        <li><strong>Overland.exe를 실행해요.</strong> 별도 설치 없이 바로 시작해요. 섬 위의 점무늬 손잡이를 끌어 자리를 잡아 주세요.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" id="tour" aria-labelledby="tour-title">
+    <h2 id="tour-title">확장 도감</h2>
+    <p>공식 DLC 네 가지 중 원하는 것만 골라 받으세요. 게임의 <b>설정 → 확장 → 확장 폴더 열기</b>에서 <code>.dlc</code> 파일을 넣고 <b>다시 불러오기</b>를 눌러요.</p>
+    <div class="pair extras">
+      <div class="prints">
+        <figure><a href="images/cozy_species.png"><img src="images/cozy_ranch.png" width="1200" height="532" alt="둥지에서 알이 부화하는 모습. 포근 목장 동물 도감 열기" loading="lazy"></a><figcaption>포근 목장 · 동물 30종 도감 보기 ↗</figcaption></figure>
+        <figure><a href="images/playpack.png"><img src="images/playpack.png" width="1200" height="674" alt="놀이팩의 연못 낚시와 동물 옮기기 화면 크게 보기" loading="lazy"></a><figcaption>놀이팩 · 연못에서 낚시하기</figcaption></figure>
+      </div>
+      <dl class="entries">
+        <div><dt><a href="https://github.com/DotoriLab/Sky_Farm/releases/tag/cozy-ranch-v1.2.0">포근 목장 <small>v1.2.0 ↗</small></a></dt><dd>둥지에서 알을 부화시키고 아기 동물을 키워요. 처음부터 살던 동물도 헛간에서 쉬게 할 수 있어요.</dd></div>
+        <div><dt><a href="https://github.com/DotoriLab/Sky_Farm/releases/tag/play-pack-v1.0.2">놀이팩 <small>v1.0.2 ↗</small></a></dt><dd>연못에서 물고기를 낚아 도감을 채워요. 동물을 꾹 눌러 다른 곳으로 옮겨 보세요.</dd></div>
+        <div><dt><a href="https://github.com/DotoriLab/Sky_Farm/releases/tag/friend-visit-v1.0.0">소꿉친구의 방문 <small>v1.0.0 ↗</small></a></dt><dd>열기구를 타고 온 친구의 보따리 장터가 열려요. 저녁에는 농부와 나란히 모닥불 앞에 앉아요.</dd></div>
+        <div><dt><a href="https://github.com/DotoriLab/Sky_Farm/releases/tag/clockwork-village-v1.0.0">태엽 공방마을 <small>v1.0.0 ↗</small></a></dt><dd>설정 → 확장 → 테마에서 섬 전체를 시계탑과 태엽 동물이 있는 마을로 바꿔요. 진행 상황은 그대로예요.</dd></div>
+      </dl>
+    </div>
+    <div class="pair kit" id="kit">
+      <div>
+        <h3>내가 만든 동물도 섬에 살아요</h3>
+        <p>플러그인 키트로 동물, 장식, 작물, 물고기를 만들어요. v1.2.0부터 동물과 장식에 테마별 모델을 넣으면 필요한 게임 버전이 자동으로 v1.2.0으로 기록돼요.</p>
+        <p>키트 안의 <code>docs/플러그인_만들기.html</code>을 열어 보세요. 완성한 플러그인 ZIP은 압축을 풀지 않고 확장 폴더에 넣어요.</p>
+        <a class="line-link" href="https://github.com/DotoriLab/Sky_Farm/releases/tag/plugin-kit-v1.2.0">플러그인 키트 v1.2.0 받기 ↗</a>
+      </div>
+      <a href="images/plugin_kit.png"><img loading="lazy" src="images/plugin_kit.png" width="1000" height="661" alt="플러그인 키트에서 벌통 장식의 모델과 가격을 정하는 화면 크게 보기"></a>
+    </div>
+  </section>
+
+  <section class="wrap block faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <div>
+      <details><summary>예전 농장을 이어서 할 수 있나요?</summary><p>네. v1.1.x 이하는 v1.2.0을 한 번 직접 받아요. 포근 목장도 v1.2.0으로 교체해 주세요. 이후에는 게임과 설치한 공식 DLC의 업데이트를 확인해요. 알림이 오면 설정 → 정보 → 받기 → 다시 시작해서 설치를 눌러요.</p></details>
+      <details><summary>내 농장은 어디에 저장되나요?</summary><p>30초마다 <code>%APPDATA%\Overland\save.dat</code>에 저장하고 하루에 한 번 백업해요. 설정 → 정보에서 백업을 복원할 수 있어요. 섬 사진은 P 키로 투명 배경 PNG로 저장해요.</p></details>
+      <details><summary>플러그인이 ‘호환 안 됨’으로 표시돼요.</summary><p>플러그인이 요구하는 게임 버전을 확인해 주세요. 테마별 모델을 넣은 플러그인은 v1.2.0 이상에서 쓸 수 있어요. 게임을 업데이트한 뒤 설정 → 확장에서 다시 불러오세요.</p></details>
+      <details><summary>실제 날씨를 섬에 반영할 수 있나요?</summary><p>설정 → 시간·날씨에서 도시를 입력하면 Open-Meteo에서 날씨를 받아요. 자동 업데이트는 GitHub 릴리스를 확인해요. 진행 상황과 설정은 PC에 남아요.</p></details>
+      <details><summary>게임을 지우려면 어떻게 하나요?</summary><p>설정 → 화면에서 Windows 시작 시 자동 실행을 끄세요. 게임을 종료하고 압축을 풀었던 Overland 폴더를 지워요. 저장한 농장은 별도 폴더에 남아요.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="family">
+      <a class="brand" href="https://github.com/DotoriLab"><svg aria-hidden="true"><use href="#acorn"/></svg>DotoriLab</a>
+      <nav aria-label="DotoriLab 제품">
+        <a href="https://dotorilab.github.io/Beot/">Beot</a>
+        <a href="https://dotorilab.github.io/clew/">clew</a>
+        <a href="https://dotorilab.github.io/Sky_Farm/" aria-current="page">Sky_Farm</a>
+        <a href="https://dotorilab.github.io/JetDeck/">JetDeck</a>
+        <a href="https://dotorilab.github.io/Kinema/">Kinema</a>
+      </nav>
+    </div>
+    <nav aria-label="오버랜드 자료">
+      <a href="https://github.com/DotoriLab/Sky_Farm">GitHub 저장소</a>
+      <a href="https://github.com/DotoriLab/Sky_Farm#readme">게임 안내서</a>
+      <a href="https://github.com/DotoriLab/Sky_Farm/blob/main/LICENSE">라이선스</a>
+      <a href="#top">맨 위로 ↑</a>
+    </nav>
+    <p>오버랜드: 하늘 농장 · All rights reserved. 개인 플레이는 자유예요.<br>일부 동물 모델은 Quaternius의 Farm Animal Pack(CC0 1.0)을 사용했어요.</p>
+  </div>
+</footer>
 </body>
 </html>
