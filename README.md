@@ -4,11 +4,11 @@
 
 **Overland: Sky Farm**은 Windows 바탕화면에 작은 섬을 띄우고 틈틈이 밭과 동물을 돌보는 농장 게임이에요.
 
-[![게임 v1.2.0](https://img.shields.io/badge/Overland-v1.2.0-86b05f?labelColor=38291f)](https://github.com/DotoriLab/Sky_Farm/releases/tag/v1.2.0)
+[![게임 v1.2.0](https://img.shields.io/badge/Overland-v1.2.0-86b05f?labelColor=38291f)](https://dotorilab.github.io/Sky_Farm/)
 [![라이선스](https://img.shields.io/badge/License-All_rights_reserved-d2622a?labelColor=38291f)](LICENSE)
 [![공식 사이트](https://img.shields.io/badge/DotoriLab-Sky_Farm-a9c2de?labelColor=38291f)](https://dotorilab.github.io/Sky_Farm/)
 
-[**Windows용 게임 받기**](https://github.com/DotoriLab/Sky_Farm/releases/download/v1.2.0/Overland-1.2.0-windows-x64.zip) · [빠른 시작](#빠른-시작) · [공식 DLC](#공식-dlc) · [플러그인 키트](#플러그인-키트)
+[**Windows용 게임 받기**](https://dotorilab.github.io/Sky_Farm/#start) · [빠른 시작](#빠른-시작) · [공식 DLC](#공식-dlc) · [플러그인 키트](#플러그인-키트)
 
 ## 한눈에 보기
 
